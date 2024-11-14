@@ -78,20 +78,20 @@ This plot is useful for identifying significant differences in age distribution 
 ### scatter plot
 
 ```{r}
-# Base R scatter plot for Age vs. Level
-plot(
-  data$Age, data$Level,
-  main = "Age vs. Level",
-  xlab = "Age",
-  ylab = "Level",
-  col = "blue",
-  pch = 16,        # Point shape
-  cex = 0.6        # Transparency effect approximation
-)
+# Pie chart of Level distribution
+level_counts <- table(data$Level)
+pie(level_counts, main="Distribution of Health Condition Levels",
+    col=rainbow(length(level_counts)), 
+    labels=paste(names(level_counts), "(", level_counts, ")", sep=""))
+legend("topright", legend=names(level_counts), fill=rainbow(length(level_counts)), cex=0.8)
 ```
 
-This scatter plot shows the relationship between “Age” and “Level” (health condition levels). Each level (1, 2, and 3) has dots spread across different age ranges, indicating that age isn’t a strong predictor of health condition level alone. For each level, the points are spread across a similar age range (around 10 to 70), suggesting that all levels contain individuals from both younger and older age brackets. There are no strong age-based clusters or patterns within any level, indicating that age distribution within each level is random. There are no clear outliers based on this plot. Each level has individuals across the age range. This plot helps assess the relationship between age and health condition levels. The lack of a visible trend or clustering suggests age might not significantly impact health condition levels in this dataset.
-
+This pie chart shows the distribution of “Health Condition Levels” in the dataset, divided into three categories: 1, 2, and 3.
+The largest segment is for Level 3 (high), followed closely by Level 2 (medium), with Level 1 (low) being the smallest.This distribution indicates a fairly balanced dataset with slightly moe cases at Level 3.
+None of the levels dominates the chart, suggesting a relatively even distribution across health conditions.
+This balance is beneficial in analysis, as it reduces potential bias.
+The pie chart helps visualize the relative sizes of each health condition level, providing a clear view of the dataset’s composition.
+This information is useful in determining if further analyses will have balanced representation across health conditions, which can affect the reliability of findings.
 
 ### Barplot
 
