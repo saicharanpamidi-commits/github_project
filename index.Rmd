@@ -1,0 +1,114 @@
+---
+title: "Applied_stats_project"
+author: "Sai charan Pamidi"
+date: "2024-11-14"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Applied statistics project
+
+## Dataset
+
+**link:** <https://www.kaggle.com/datasets/thedevastator/cancer-patients-and-air-pollution-a-new-link>
+
+## Data Exploration
+
+```{r}
+data <- read.csv('/Users/saich/Desktop/Applied_stats/updated_cancer_patient_data.csv')
+```
+
+The dataset we selected contains:
+
+Number of Observations in dataset: 1,000 Number of Variables in dataset: 26
+
+### Key Variables for Visualization
+
+Age: Indicates how old the patient is.
+Gender: Male and female are encoded as 1 and 0, respectively.
+Air Pollution: Shows how much exposure to air pollution there is.
+Smoking: Shows whether the patient smokes or not.
+Genetic Risk: Indicates a person's inherited susceptibility to lung disease.
+Level: The resultant variable that indicates the kind or severity of the medical condition.
+
+## plots
+
+### Histogram
+
+```{r}
+# Histogram of Age
+hist(data$Age, main="Distribution of Age", xlab="Age", ylab="Frequency", col="lightblue", border="black")
+```
+
+This histogram shows the age distribution in the dataset.
+The distribution is unimodal and symmetric, with most data points in the 20-50 range and a peak in the 30-40 age group.
+The peak suggests that most individuals are in the 30-40 age range, implying a middle-aged population.
+The distribution spans from 10 to 70 years, indicating a broad age range.However, there are fewer data points at the extremes.
+Few individuals are at the younger (below 20) and older (above 60) ends.
+This plot helps understand the age demographics and identify potential gaps in age representation.
+Age distribution could impact analyses or results, as certain age ranges are more prevalent.
+
+### Boxplot
+
+```{r}
+# Boxplot of Age by Gender
+boxplot(Age ~ Gender, data=data, main="Age Distribution by Gender", 
+        xlab="Gender (0 = Female, 1 = Male)", ylab="Age", col=c("pink", "lightblue"))
+```
+
+This boxplot compares the age distribution between genders in the dataset.
+The line within each box represents the median age.
+It indicates the central age for each group.
+Similar medians suggest comparable central ages.
+The length of each box represents the interquartile range (IQR), showing the middle 50% of ages.
+Similar IQRs indicate similar age dispersion.
+Points outside the “whiskers” are outliers.
+They could be younger or older individuals.
+Outliers help identify age groups that don’t follow the trend.
+The height of each box and whiskers shows if one gender has a wider range of ages.
+A higher median or broader range could indicate a demographic imbalance.
+This plot is useful for identifying significant differences in age distribution between genders, which is crucial in age-related or gender-related analyses.
+
+### scatter plot
+
+```{r}
+# Pie chart of Level distribution
+level_counts <- table(data$Level)
+pie(level_counts, main="Distribution of Health Condition Levels",
+    col=rainbow(length(level_counts)), 
+    labels=paste(names(level_counts), "(", level_counts, ")", sep=""))
+legend("topright", legend=names(level_counts), fill=rainbow(length(level_counts)), cex=0.8)
+```
+
+This pie chart shows the distribution of “Health Condition Levels” in the dataset, divided into three categories: 1, 2, and 3.
+The largest segment is for Level 3 (high), followed closely by Level 2 (medium), with Level 1 (low) being the smallest.This distribution indicates a fairly balanced dataset with slightly moe cases at Level 3.
+None of the levels dominates the chart, suggesting a relatively even distribution across health conditions.
+This balance is beneficial in analysis, as it reduces potential bias.
+The pie chart helps visualize the relative sizes of each health condition level, providing a clear view of the dataset’s composition.
+This information is useful in determining if further analyses will have balanced representation across health conditions, which can affect the reliability of findings.
+
+### Barplot
+
+```{r}
+# Bar plot of Gender distribution
+gender_counts <- table(data$Gender)
+barplot_heights <- barplot(gender_counts, main="Distribution of Gender in Patient Dataset", 
+                           xlab="Gender", ylab="Count", col=c("lightpink", "lightblue"),
+                           names.arg=c("Female", "Male"))
+text(x = barplot_heights, y = gender_counts, label = gender_counts, pos = 3, cex = 0.8, col = "black")
+mtext("0 = Female, 1 = Male", side=1, line=2, cex=0.8, col="grey40")
+
+
+```
+
+This bar chart shows the gender distribution in the patient dataset.
+The taller bar for females indicates a higher count, while the shorter bar for males shows a lower count.
+The approximate ratio suggests a gender ratio leaning towards females, which provides insight into the sample’s demographic structure and helps evaluate whether gender-based analyses may be biased or representative. Understanding the data provides a clear visual of gender distribution, which is fundamental in understanding demographic characteristics. It’s a quick way to check for balanced representation, which affects the reliability of gender-specific conclusions.
+
+
